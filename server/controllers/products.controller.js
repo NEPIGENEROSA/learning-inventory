@@ -16,10 +16,51 @@ export const getProducts = async (req, res) => {
     `;
 
     res.json(products);
+
   } catch (error) {
+
     console.log(error);
+
     res.status(500).json({
       message: "Error fetching products"
+    });
+  }
+};
+
+export const createProduct = async (req, res) => {
+  try {
+
+    const {
+      name,
+      price,
+      stock,
+      category_id
+    } = req.body;
+
+    const newProduct = await sql`
+      INSERT INTO products (
+        name,
+        price,
+        stock,
+        category_id
+      )
+      VALUES (
+        ${name},
+        ${price},
+        ${stock},
+        ${category_id}
+      )
+      RETURNING *
+    `;
+
+    res.status(201).json(newProduct);
+
+  } catch (error) {
+
+    console.log(error);
+
+    res.status(500).json({
+      message: "Error creating product"
     });
   }
 };
