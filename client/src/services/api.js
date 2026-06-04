@@ -1,9 +1,11 @@
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 export const fetchProducts = async () => {
-    const response = await fetch("http://localhost:3000/products");
-  
-    if (!response.ok) {
-      throw new Error("Failed to fetch products");
-    }
-  
-    return response.json();
-  };
+  const response = await fetch(`${API_URL}/products`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch products");
+  }
+
+  return response.json();
+};
